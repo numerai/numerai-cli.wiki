@@ -6,6 +6,7 @@ Each heading here is an issue you could run into.
 - [Wrong AWS API key](#wrong-aws-api-key)
 - [Drive not shared](#drive-not-shared)
 - [Container Out-Of-Memory Issues](#container-out-of-memory-issues)
+- [Billing Alerts](#billing-alerts)
 
 
 ## `numerai` command not in PATH
@@ -85,3 +86,10 @@ Solutions
     - 30720 (30 GB) and is the maximum that Amazon can support. 
     - This will [raise your costs](http://fargate-pricing-calculator.site.s3-website-us-east-1.amazonaws.com/),
       but you only pay for the time it's running, rounded to the nearest minute.
+
+
+## Billing Alerts
+There's no automated way to setup billing alerts, so you'll need to 
+[configure one manually](https://www.cloudberrylab.com/resources/blog/how-to-configure-billing-alerts-for-your-aws-account/).
+We estimate costs to be less than $5 per month unless your compute takes more than 12 hours a week, 
+but increasing the RAM/CPU will increase your costs.
