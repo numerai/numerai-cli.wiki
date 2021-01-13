@@ -10,7 +10,7 @@ You need to signup for AWS and create an administrative IAM user
 
 1.  Sign up for an AWS account: https://portal.aws.amazon.com/billing/signup
 2.  Create a [new IAM Policy](https://console.aws.amazon.com/iam/home?region=us-east-1#/policies$new?step=edit):
-    1. Select the "JSON" tab and copy the following policy document:
+    1. Select the "JSON" tab and overwrite the existing values with the following policy document:
     ```
     {
         "Version": "2012-10-17",
