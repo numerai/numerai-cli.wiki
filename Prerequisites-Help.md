@@ -1,0 +1,55 @@
+### AWS
+
+You need to signup for AWS and create an administrative IAM user
+
+1.  Sign up for an AWS account: https://portal.aws.amazon.com/billing/signup
+2.  Create an IAM user with Administrative access: https://console.aws.amazon.com/iam/home?region=us-east-1#/users$new
+    1.  Give user a name and select "Programmatic access"
+    2.  For permissions, click "Attach existing policies directly" and click the check box next to "AdministratorAccess"
+    3.  Continue through remaining pages and click "Create User"
+    3.  Record the "Access key ID" and "Secret access key" from the final step.
+
+### Numerai API Key
+
+1.  You will need to create an API key by going to https://numer.ai/account and clicking "Add" under the "Your API keys" section.
+2.  Select the following permissions for the key: "Upload submissions", "Make stakes", "View historical submission info", "View user info"
+3.  Your secret key will pop up in the bottom left of the page. Copy this somewhere safe.
+4.  You public ID will be listed when you click "View" under "Your API keys". Copy this somewhere safe as well.
+
+### Python
+You can download [Python3 directly](https://www.python.org/downloads/) or install it from your system's package manager.
+[conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/) is also a good option.
+
+### Docker
+
+#### MacOS and Windows
+
+Just install Docker Desktop to get it running:
+
+https://www.docker.com/products/docker-desktop
+
+You should also increase the RAM allocated to the VM by opening the Docker Desktop GUI then:
+    1. Click Gear in top right corner
+    2. Select Resources > Advanced in left sidebar
+    3. Use slider to allocate more memory (leave a few gigs for your OS and background applications,
+        otherwise your computer might crash)
+
+For PCs, you may need to [activate virtualization in your BIOS](https://superuser.com/questions/1382472/how-do-i-find-and-enable-the-virtualization-setting-on-windows-10)
+
+##### Docker Toolbox
+
+If your machine is older and/or doesn't have Hyper-V enabled, then you will have to install docker toolbox: https://github.com/docker/toolbox/releases
+
+After it's installed, open the "Docker QuickStart Terminal" and run the following to increase its RAM:
+
+```
+docker-machine rm default
+docker-machine create -d virtualbox --virtualbox-cpu-count=2 --virtualbox-memory=4096 --virtualbox-disk-size=50000 default
+```
+
+Also note, your code must live somewhere under your User directory (ie. C:\Users\USER_NAME\ANY_FOLDER). This is a restriction of docker toolbox not sharing paths correctly otherwise.
+
+#### Linux
+
+Check here for instructions for your distro:
+https://docs.docker.com/engine/install/
