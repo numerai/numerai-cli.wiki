@@ -2,7 +2,7 @@
 Here is further documentation for setting up, using, and troubleshooting the tool.
 
 ## Contents
-- [Docker Example Explained](#docker-example)
 - [Compute Node Architecture](#compute-node-architecture)
-- [Troubleshooting](#troubleshooting)
+- [Docker Example Explained](#docker-example)
 - [Prerequisites Help](#prerequisites-help)
+- [Troubleshooting](#troubleshooting)
