@@ -1,4 +1,4 @@
-### AWS
+### AWS API Keys
 
 You need to signup for AWS and create an administrative IAM user
 
@@ -9,7 +9,7 @@ You need to signup for AWS and create an administrative IAM user
     3.  Continue through remaining pages and click "Create User"
     3.  Record the "Access key ID" and "Secret access key" from the final step.
 
-### Numerai API Key
+### Numerai API Keys
 
 1.  You will need to create an API key by going to https://numer.ai/account and clicking "Add" under the "Your API keys" section.
 2.  Select the following permissions for the key: "Upload submissions", "Make stakes", "View historical submission info", "View user info"
