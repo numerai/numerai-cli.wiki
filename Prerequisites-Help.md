@@ -1,4 +1,4 @@
-### AWS API Keys
+## AWS API Keys
 
 You need to signup for AWS and create an administrative IAM user
 
@@ -9,20 +9,20 @@ You need to signup for AWS and create an administrative IAM user
     3.  Continue through remaining pages and click "Create User"
     3.  Record the "Access key ID" and "Secret access key" from the final step.
 
-### Numerai API Keys
+## Numerai API Keys
 
 1.  You will need to create an API key by going to https://numer.ai/account and clicking "Add" under the "Your API keys" section.
 2.  Select the following permissions for the key: "Upload submissions", "Make stakes", "View historical submission info", "View user info"
 3.  Your secret key will pop up in the bottom left of the page. Copy this somewhere safe.
 4.  You public ID will be listed when you click "View" under "Your API keys". Copy this somewhere safe as well.
 
-### Python
+## Python
 You can download [Python3 directly](https://www.python.org/downloads/) or install it from your system's package manager.
 [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/) is also a good option.
 
-### Docker
+## Docker
 
-#### MacOS and Windows
+### MacOS and Windows
 
 Just install Docker Desktop to get it running:
 
@@ -49,7 +49,7 @@ docker-machine create -d virtualbox --virtualbox-cpu-count=2 --virtualbox-memory
 
 Also note, your code must live somewhere under your User directory (ie. C:\Users\USER_NAME\ANY_FOLDER). This is a restriction of docker toolbox not sharing paths correctly otherwise.
 
-#### Linux
+### Linux
 
 Check here for instructions for your distro:
 https://docs.docker.com/engine/install/
