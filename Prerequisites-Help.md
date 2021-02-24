@@ -32,7 +32,7 @@ You need to signup for AWS and create an administrative IAM user
         ]
     }
     ```
-    2. Click "Review Policy" at the bottom
+    2. Click "Next" at the bottom until you reach "Review Policy"
     3. Name your policy (e.g. "compute-setup-policy") and remember this name, then hit "Create Policy"
 
 3.  Create a [new IAM user](https://console.aws.amazon.com/iam/home?region=us-east-1#/users$new):
