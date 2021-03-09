@@ -71,7 +71,13 @@ Solutions:
     - Run `sudo usermod -aG docker $USER`
     - Then reboot or logout/login for this to take effect.
 
+Error:
+```
+docker: Error response from daemon: Drive has not been shared
+```
 
+Solutions
+- You need to [share your drive](https://docs.docker.com/docker-for-windows/#shared-drives).
 
 
 
@@ -99,18 +105,6 @@ subprocess.CalledProcessError: Command 'docker run -e "AWS_ACCESS_KEY_ID=..." -e
 
 Solutions
 - Run `numerai configure` to re-write your API Keys
-
-
-
-## Drive not shared
-Error:
-```
-docker: Error response from daemon: Drive has not been shared
-```
-
-Solutions
-- You need to [share your drive](https://docs.docker.com/docker-for-windows/#shared-drives).
-
 
 
 ## Cloud Out-Of-Memory Issues
