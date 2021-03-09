@@ -1,7 +1,6 @@
 ## Welcome to the numerai-cli wiki!
 Here is further documentation for setting up, using, and troubleshooting the tool.
 
-### Contents
 - [Prerequisites Help](https://github.com/numerai/numerai-cli/wiki/Prerequisites-Help)
     - Detailed guides on how to setup pre-requisites.
 
