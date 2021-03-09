@@ -26,10 +26,10 @@ then use the following information to install it manually:
 
 Just install [Docker Desktop](https://www.docker.com/products/docker-desktop) to get it running.
 You should also increase the RAM allocated to the VM:
-    1. Open the Docker Desktop GUI then
-    2. Click Gear in top right corner
-    3. Select Resources > Advanced in left sidebar
-    4. Use slider to allocate more memory (leave a few gigs for your OS and background applications, otherwise your computer might crash)
+1. Open the Docker Desktop GUI then
+2. Click Gear in top right corner
+3. Select Resources > Advanced in left sidebar
+4. Use slider to allocate more memory (leave a few gigs for your OS and background applications, otherwise your computer might crash)
 
 For PCs, you may need to [activate virtualization in your BIOS](https://superuser.com/questions/1382472/how-do-i-find-and-enable-the-virtualization-setting-on-windows-10)
 
