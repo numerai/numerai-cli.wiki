@@ -113,12 +113,8 @@ Solutions
 
 
 
-## Container Out-Of-Memory Issues
+## Prediction Node Out-Of-Memory Issues
 - In `.numerai/variables.tf`, check values for `fargate_cpu` and `fargate_memory` for the current defaults.
-- You can update them in the terraform file, then run `numerai setup`.
-
-    or
-
 - Set them as arguments to the `setup` command: 
   ```
   numerai setup -c [CPUs * 1024] -m [GBs * 1024]
