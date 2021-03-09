@@ -1,59 +1,26 @@
 ## Contents
-- [AWS API Keys](#aws-api-keys)
-- [Numerai API Keys](#numerai-api-keys)
-- [Python](#python)
-- [Docker](#docker)
+1. [Pick a Cloud Provider](#pick-a-cloud-provider)
+2. [Set Up Numerai API Keys](#numerai-api-keys)
+3. [Install Python](#python)
+4. [Install Docker](#docker)
 
-## AWS API Keys
 
-You need to signup for AWS and create an administrative IAM user
+## Pick a Cloud Provider
+Currently we only support AWS, please follow this link for detailed instructions on setting up an account:
+- [Amazon Web Services](https://github.com/numerai/numerai-cli/wiki/Amazon-Web-Services)
 
-1.  Sign up for an AWS account: https://portal.aws.amazon.com/billing/signup
-2.  Create a [new IAM Policy](https://console.aws.amazon.com/iam/home?region=us-east-1#/policies$new?step=edit):
-    1. Select the "JSON" tab and overwrite the existing values with the following policy document:
-    ```
-    {
-        "Version": "2012-10-17",
-        "Statement": [
-            {
-                "Effect": "Allow",
-                "Action": [
-                    "s3:List*",
-                    "ec2:*",
-                    "iam:*",
-                    "logs:*",
-                    "ecr:*",
-                    "ecs:*",
-                    "lambda:*",
-                    "apigateway:*"
-                ],
-                "Resource": "*"
-            }
-        ]
-    }
-    ```
-    2. Click "Next" at the bottom until you reach "Review Policy"
-    3. Name your policy (e.g. "compute-setup-policy") and remember this name, then hit "Create Policy"
-
-3.  Create a [new IAM user](https://console.aws.amazon.com/iam/home?region=us-east-1#/users$new):
-    1.  Give the user a name (like "numerai-compute") and select "Programmatic access"
-    2.  For permissions, click "Attach existing policies directly"
-    3.  Search for the Policy you just created and check the box next to it
-    4.  Continue through remaining pages and click "Create User"
-    5.  Record the "Access key ID" and "Secret access key" from the final step.
-
-## Numerai API Keys
+## Set up Numerai API Keys
 
 1.  You will need to create an API key by going to https://numer.ai/account and clicking "Add" under the "Your API keys" section.
 2.  Select the following permissions for the key: "Upload submissions", "Make stakes", "View historical submission info", "View user info"
 3.  Your secret key will pop up in the bottom left of the page. Copy this somewhere safe.
 4.  You public ID will be listed when you click "View" under "Your API keys". Copy this somewhere safe as well.
 
-## Python
+## Install Python
 You can download [Python3 directly](https://www.python.org/downloads/) or install it from your system's package manager.
 [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/) is also a good option.
 
-## Docker
+## Install Docker
 
 ### MacOS and Windows
 
