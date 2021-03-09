@@ -1,12 +1,14 @@
 Each heading here is an issue you could run into.
 
-### Contents:
+## Contents:
+- [Python](#python)
+- [Docker](#docker)
 - [`numerai` command not in PATH](#numerai-command-not-in-PATH)
-- [Docker not installed](#docker-not-installed)
 - [Wrong AWS API key](#wrong-aws-api-key)
 - [Drive not shared](#drive-not-shared)
 - [Container Out-Of-Memory Issues](#container-out-of-memory-issues)
 - [Billing Alerts](#billing-alerts)
+
 
 ## Python
 If the environment setup script fails to install Python3 for you, report the error to Numerai 
@@ -22,19 +24,16 @@ then use the following information to install it manually:
 
 ### MacOS and Windows
 
-Just install Docker Desktop to get it running:
-
-https://www.docker.com/products/docker-desktop
-
-You should also increase the RAM allocated to the VM by opening the Docker Desktop GUI then:
-    1. Click Gear in top right corner
-    2. Select Resources > Advanced in left sidebar
-    3. Use slider to allocate more memory (leave a few gigs for your OS and background applications,
-        otherwise your computer might crash)
+Just install [Docker Desktop](https://www.docker.com/products/docker-desktop) to get it running.
+You should also increase the RAM allocated to the VM:
+    1. Open the Docker Desktop GUI then
+    2. Click Gear in top right corner
+    3. Select Resources > Advanced in left sidebar
+    4. Use slider to allocate more memory (leave a few gigs for your OS and background applications, otherwise your computer might crash)
 
 For PCs, you may need to [activate virtualization in your BIOS](https://superuser.com/questions/1382472/how-do-i-find-and-enable-the-virtualization-setting-on-windows-10)
 
-##### Docker Toolbox
+### Docker Toolbox
 
 If your machine is older and/or doesn't have Hyper-V enabled, then you will have to install docker toolbox: https://github.com/docker/toolbox/releases
 
