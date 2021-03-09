@@ -47,3 +47,17 @@ After you have an AWS account w/ Billing and create an administrative IAM user
     3.  Search for the Policy you just created and check the box next to it
     4.  Continue through remaining pages and click "Create User"
     5.  Record the "Access key ID" and "Secret access key" from the final step.
+
+
+## Architecture
+
+- **[Lambda](https://console.aws.amazon.com/lambda/home#/functions)**:
+  Schedules your compute job when you call your Webhook URL.
+  
+
+- **[ECR (Elastic Container Repository)](https://console.aws.amazon.com/ecr/repositories)**:
+  Used for storing docker images. This is where `numerai docker deploy` will push your image to.
+  
+
+- **[ECS (Elastic Container Service)](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)**:
+  This is where your containers will actually run and where you'll want to look if your containers don't seem to be scheduled/running.
