@@ -20,7 +20,7 @@ and then install it manually with one of the following options:
 
 ## Docker
 If the environment setup script fails to install Docker for you, report the error to Numerai 
-then use the following information to install it manually:
+then read the following to get a working installation on your machine.
 
 ### MacOS and Windows
 
@@ -31,13 +31,14 @@ You should also increase the RAM allocated to the VM:
 3. Select Resources > Advanced in left sidebar
 4. Use slider to allocate more memory (leave a few gigs for your OS and background applications, otherwise your computer might crash)
 
-For PCs, you may need to [activate virtualization in your BIOS](https://superuser.com/questions/1382472/how-do-i-find-and-enable-the-virtualization-setting-on-windows-10)
+### Linux
 
-### Docker Toolbox
+Check here for instructions for your distro:
+https://docs.docker.com/engine/install/
 
-If your machine is older and/or doesn't have Hyper-V enabled, then you will have to install docker toolbox: https://github.com/docker/toolbox/releases
 
-After it's installed, open the "Docker QuickStart Terminal" and run the following to increase its RAM:
+### Virtualization and Docker Toolbox
+For PCs, you may need to [activate virtualization in your BIOS](https://superuser.com/questions/1382472/how-do-i-find-and-enable-the-virtualization-setting-on-windows-10). If your machine is older and/or doesn't have Hyper-V enabled, then you will have to install [docker toolbox](https://github.com/docker/toolbox/releases). After it's installed, open the "Docker QuickStart Terminal" and run the following to increase its RAM:
 
 ```
 docker-machine rm default
@@ -45,11 +46,6 @@ docker-machine create -d virtualbox --virtualbox-cpu-count=2 --virtualbox-memory
 ```
 
 Also note, your code must live somewhere under your User directory (ie. C:\Users\USER_NAME\ANY_FOLDER). This is a restriction of docker toolbox not sharing paths correctly otherwise.
-
-### Linux
-
-Check here for instructions for your distro:
-https://docs.docker.com/engine/install/
 
 
 ### Common Errors
