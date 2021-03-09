@@ -6,7 +6,7 @@ Each heading here is an issue you could run into.
 - [`numerai` command not in PATH](#numerai-command-not-in-PATH)
 - [Wrong AWS API key](#wrong-aws-api-key)
 - [Drive not shared](#drive-not-shared)
-- [Container Out-Of-Memory Issues](#container-out-of-memory-issues)
+- [Cloud Out-Of-Memory Issues](#cloud-out-of-memory-issues)
 - [Billing Alerts](#billing-alerts)
 
 
@@ -113,7 +113,7 @@ Solutions
 
 
 
-## Prediction Node Out-Of-Memory Issues
+## Cloud Out-Of-Memory Issues
 - In `.numerai/variables.tf`, check values for `fargate_cpu` and `fargate_memory` for the current defaults.
 - Set them as arguments to the `setup` command: 
   ```
