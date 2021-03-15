@@ -18,25 +18,38 @@ After you have an AWS account w/ Billing and create an administrative IAM user
 2.  Create a [new IAM Policy](https://console.aws.amazon.com/iam/home?region=us-east-1#/policies$new?step=edit):
     1. Select the "JSON" tab and overwrite the existing values with the following policy document:
     ```
-    {
-        "Version": "2012-10-17",
-        "Statement": [
-            {
-                "Effect": "Allow",
-                "Action": [
-                    "s3:List*",
-                    "ec2:*",
-                    "iam:*",
-                    "logs:*",
-                    "ecr:*",
-                    "ecs:*",
-                    "lambda:*",
-                    "apigateway:*"
-                ],
-                "Resource": "*"
-            }
-        ]
-    }
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "apigateway:*",
+                "logs:*",
+                "s3:List*",
+                "ecs:*",
+                "lambda:*",
+                "ecr:*",
+                "ec2:*",
+                "iam:GetRole",
+                "iam:GetPolicyVersion",
+                "iam:GetPolicy",
+                "iam:DeletePolicy",
+                "iam:CreateRole",
+                "iam:DeleteRole",
+                "iam:AttachRolePolicy",
+                "iam:CreatePolicy",
+                "iam:ListInstanceProfilesForRole",
+                "iam:PassRole",
+                "iam:ListPolicyVersions",
+                "iam:ListAttachedRolePolicies",
+                "iam:ListRolePolicies"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
     ```
     2. Click "Next" at the bottom until you reach "Review Policy"
     3. Name your policy (e.g. "compute-setup-policy") and remember this name, then hit "Create Policy"
