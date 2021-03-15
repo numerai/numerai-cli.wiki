@@ -44,7 +44,8 @@ After you have an AWS account w/ Billing and create an administrative IAM user
                     "iam:PassRole",
                     "iam:ListPolicyVersions",
                     "iam:ListAttachedRolePolicies",
-                    "iam:ListRolePolicies"
+                    "iam:ListRolePolicies",
+                    "iam:DetachRolePolicy"
                 ],
                 "Resource": "*"
             }
