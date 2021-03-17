@@ -22,7 +22,7 @@ and then install it manually with one of the following options:
 If the environment setup script fails to install Docker for you, report the error to Numerai 
 then read the following to get a working installation on your machine.
 
-### MacOS and Windows
+### MacOS and Windows 10
 
 Just install [Docker Desktop](https://www.docker.com/products/docker-desktop) to get it running.
 You should also increase the RAM allocated to the VM:
@@ -37,8 +37,11 @@ Check here for instructions for your distro:
 https://docs.docker.com/engine/install/
 
 
-### Virtualization and Docker Toolbox
-For PCs, you may need to [activate virtualization in your BIOS](https://superuser.com/questions/1382472/how-do-i-find-and-enable-the-virtualization-setting-on-windows-10). If your machine is older and/or doesn't have Hyper-V enabled, then you will have to install [docker toolbox](https://github.com/docker/toolbox/releases). After it's installed, open the "Docker QuickStart Terminal" and run the following to increase its RAM:
+### Virtualization
+For PCs, you may need to [activate virtualization in your BIOS](https://superuser.com/questions/1382472/how-do-i-find-and-enable-the-virtualization-setting-on-windows-10). 
+
+### Older PCs: Docker Toolbox
+If your machine is older and/or doesn't have Hyper-V enabled, then you will have to install [docker toolbox](https://github.com/docker/toolbox/releases). After it's installed, open the "Docker QuickStart Terminal" and run the following to increase its RAM:
 
 ```
 docker-machine rm default
