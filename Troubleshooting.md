@@ -128,3 +128,7 @@ There's no automated way to setup billing alerts, so you'll need to
 [configure one manually](https://www.cloudberrylab.com/resources/blog/how-to-configure-billing-alerts-for-your-aws-account/).
 We estimate costs to be less than $5 per month unless your compute takes more than 12 hours a week, 
 but increasing the RAM/CPU will increase your costs.
+
+
+Special Thanks:
+- tit_BTCQASH ([numerai profile](https://numer.ai/tit_btcqash) and [twitter profile](https://twitter.com/tit_BTCQASH)) for debugging the environment setup process on Windows 8
