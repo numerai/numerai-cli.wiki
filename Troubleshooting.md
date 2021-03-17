@@ -20,7 +20,7 @@ and then install it manually with one of the following options:
 
 ## Docker
 If the environment setup script fails to install Docker for you, report the error to Numerai 
-then read the following to get a working installation on your machine.
+then read the following to get a working installation on your machine. For PCs, you may need to [activate virtualization in your BIOS](https://superuser.com/questions/1382472/how-do-i-find-and-enable-the-virtualization-setting-on-windows-10) before installing. 
 
 ### MacOS and Windows 10
 
@@ -36,19 +36,19 @@ You should also increase the RAM allocated to the VM:
 Check here for instructions for your distro:
 https://docs.docker.com/engine/install/
 
-
-### Virtualization
-For PCs, you may need to [activate virtualization in your BIOS](https://superuser.com/questions/1382472/how-do-i-find-and-enable-the-virtualization-setting-on-windows-10). 
-
 ### Older PCs: Docker Toolbox
-If your machine is older and/or doesn't have Hyper-V enabled, then you will have to [follow these steps to install docker toolbox](http://docs.docker.oeynet.com/toolbox/toolbox_install_windows/). After it's installed, open the "Docker QuickStart Terminal" and run the following to increase its RAM:
-
+If your machine is older and/or doesn't have Hyper-V enabled, then you will have to follow these steps to install docker toolbox on your machine:
+1. [Install Oracle VirtualBox](https://www.virtualbox.org/wiki/Downloads) for your Operating System
+2. Restart your computer
+3. [Install Docker Toolbox](https://github.com/docker/toolbox/releases)
+4. Restart your computer
+5. After it's installed, open the "Docker QuickStart Terminal" and run the following to increase its RAM:
 ```
 docker-machine rm default
 docker-machine create -d virtualbox --virtualbox-cpu-count=2 --virtualbox-memory=4096 --virtualbox-disk-size=50000 default
+docker-machine restart default
 ```
-
-Also note, your code must live somewhere under your User directory (ie. C:\Users\USER_NAME\ANY_FOLDER). This is a restriction of docker toolbox not sharing paths correctly otherwise.
+NOTE: your code must live somewhere under your User directory (ie. C:\Users\USER_NAME\ANY_FOLDER). This is a restriction of docker toolbox not sharing paths correctly otherwise.
 
 
 ### Common Errors
