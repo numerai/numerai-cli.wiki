@@ -41,7 +41,7 @@ https://docs.docker.com/engine/install/
 For PCs, you may need to [activate virtualization in your BIOS](https://superuser.com/questions/1382472/how-do-i-find-and-enable-the-virtualization-setting-on-windows-10). 
 
 ### Older PCs: Docker Toolbox
-If your machine is older and/or doesn't have Hyper-V enabled, then you will have to install [docker toolbox](https://github.com/docker/toolbox/releases). After it's installed, open the "Docker QuickStart Terminal" and run the following to increase its RAM:
+If your machine is older and/or doesn't have Hyper-V enabled, then you will have to [follow these steps to install docker toolbox](http://docs.docker.oeynet.com/toolbox/toolbox_install_windows/). After it's installed, open the "Docker QuickStart Terminal" and run the following to increase its RAM:
 
 ```
 docker-machine rm default
