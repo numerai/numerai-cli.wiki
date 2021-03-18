@@ -1,4 +1,4 @@
-## Cloud Providers Setup and Documentation
+## Cloud Provider Setup and Documentation
 - [Amazon Web Services](https://github.com/numerai/numerai-cli/wiki/Amazon-Web-Services)
 
 
