@@ -1,7 +1,3 @@
-# Welcome to the numerai-cli wiki!
-Here is further documentation for setting up, using, and troubleshooting the tool.
-
-
 ## Cloud Providers Setup and Documentation
 - [Amazon Web Services](https://github.com/numerai/numerai-cli/wiki/Amazon-Web-Services)
 
