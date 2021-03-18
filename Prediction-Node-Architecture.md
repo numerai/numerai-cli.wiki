@@ -20,7 +20,7 @@ The examples show how to structure one Prediction Node. You can review the layou
 
 ### Python
 ```
-tournament-python3
+numerai-python3
 ├── Dockerfile
 ├── predict.py
 ├── requirements.txt
@@ -40,7 +40,7 @@ tournament-python3
 
 ### RLang
 ```
-tournament-rlang
+numerai-rlang
 ├── Dockerfile
 ├── install_packages.R
 └── main.R
