@@ -1,6 +1,58 @@
-`numerai setup` uses [Terraform](https://www.terraform.io/) to setup your Prediction Nodes.
 This architecture is meant to be scalable, resource efficient, and easy to configure and debug.
 For detailed architecture breakdowns of our supported Cloud providers go to their individual Wiki pages:
 - [Amazon Web Services](https://github.com/numerai/numerai-cli/wiki/Amazon-Web-Services#architecture)
+
+
+## Prediction Node Overview
+- Trigger: this is a lightweight javascript function that schedules a task to run your Prediction Node on your Compute Cluster.
+- Prediction Node: This is actually 2 things - a Docker image of your code packaged by the Dockerfile for this node and a task definition of that pulls and runs the docker image on your Compute Cluster. This task is what is scheduled by the Trigger.
+- Compute Cluster: this is a handler that accepts scheduled tasks and spins up and down computers to run the tasks.
+
+
+## Provisioning a Prediction Node
+The CLI has two primary commands that use [Terraform](https://www.terraform.io/) to initialize and provision cloud resources for your Prediction Nodes:
+- `numerai setup`: configures Numerai and Cloud Provider keys, copies necessary Terraform code to your computer, and initializes the state of your cloud resources.
+- `numerai node create`: this will query your Numerai models and store a Prediction Node configuration locally for it, then provision cloud resources with the cloud provider you specify, and finally register the webhook used to trigger your model. It also comes with a `--example|-e` option that will copy one of the provided Numerai Examples, which is equipped with everything you need to start a Prediction Node.
+
+The most important component of deploying a prediction now is the `Dockerfile`, which is a small program that describes steps to package and run the code for that Node. If you want to know how to customize this file, learn about [Docker](https://docs.docker.com/get-started/overview/) and check out their [Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
+
+
+## The Layouts of Numerai Examples
+The examples show how to structure one Prediction Node. You can review the layout of an example by running `numerai copy-example`.
+
+### Python
+```
+tournament-python3
+├── Dockerfile
+├── predict.py
+├── requirements.txt
+└── train.py
+```
+
+- `Dockerfile`: Used during `numerai node deploy` to build the docker image. It installs Python requirements, 
+  copies all the files over, and runs predict.py by default 
+
+- `train.py`: This is an extra entry point specifically for training, it's used when running `numerai node test --local --command "python train.py"`
+
+- `requirements.txt`: Defines python packages required to run the code.
+  
+- `predict.py`: Gets run by default locally and in the cloud when running `numerai test` without the `--command|-c` option.
+
+
+
+### RLang
+```
+tournament-rlang
+├── Dockerfile
+├── install_packages.R
+└── main.R
+```
+
+- `Dockerfile`: Used during `numerai node deploy` to build the docker image. It installs Rlang requirements, 
+  copies all the files over, and runs main.R by default 
+
+- `install_packages.R`: Installs dependencies necessary for running the example.
+  
+- `main.R`: Ran by default locally and in the cloud and when running `numerai test` without the `--command|-c` option.
 
 
