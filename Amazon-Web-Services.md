@@ -32,20 +32,7 @@ After you have an AWS account w/ Billing and create an administrative IAM user
                     "lambda:*",
                     "ecr:*",
                     "ec2:*",
-                    "iam:GetRole",
-                    "iam:GetPolicyVersion",
-                    "iam:GetPolicy",
-                    "iam:DeletePolicy",
-                    "iam:CreateRole",
-                    "iam:DeleteRole",
-                    "iam:AttachRolePolicy",
-                    "iam:CreatePolicy",
-                    "iam:ListInstanceProfilesForRole",
-                    "iam:PassRole",
-                    "iam:ListPolicyVersions",
-                    "iam:ListAttachedRolePolicies",
-                    "iam:ListRolePolicies",
-                    "iam:DetachRolePolicy"
+                    "iam:*"
                 ],
                 "Resource": "*"
             }
