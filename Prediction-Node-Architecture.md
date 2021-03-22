@@ -4,15 +4,16 @@ For detailed architecture breakdowns of our supported Cloud providers go to thei
 
 
 ## Prediction Node Overview
+The most important component of deploying a Prediction Node is the `Dockerfile`, which describes steps to package and run the code for that Node; the most typical case of using Dockerfiles is demonstrated in the [Numerai Examples](#the-layouts-of-numerai-examples). Since Dockerfiles are very flexible, each Dockerfile can reference the same code base, it’s own code base, or multiple code bases determined by an input; as long as it copies the correct files and runs the correct command, you can structure it however you'd like. You can use the documentation from the example Dockerfile to help you get started. If you want to know how to customize this file, learn about [Docker](https://docs.docker.com/get-started/overview/) and check out their [Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
+
+Prediction Nodes in the cloud have the following components:
 - Trigger: this is a lightweight javascript function that schedules a task to run your Prediction Node on your Compute Cluster.
 - Prediction Node: This is actually 2 things - a Docker image of your code packaged by the Dockerfile for this node and a task definition of that pulls and runs the docker image on your Compute Cluster. This task is what is scheduled by the Trigger.
 - Compute Cluster: this is a handler that accepts scheduled tasks and spins up and down computers to run the tasks.
 
-The CLI has two primary commands that use [Terraform](https://www.terraform.io/) to initialize and provision cloud resources for your Prediction Nodes:
+The CLI has two primary commands that use [Terraform](https://www.terraform.io/) to initialize and provision cloud resources to create these components:
 - `numerai setup`: configures Numerai and Cloud Provider keys, copies necessary Terraform code to your computer, and initializes the state of your cloud resources.
 - `numerai node create`: this will query your Numerai models and store a Prediction Node configuration locally for it, then provision cloud resources with the cloud provider you specify, and finally register the webhook used to trigger your model. It also comes with a `--example|-e` option that will copy one of the provided Numerai Examples, which is equipped with everything you need to start a Prediction Node.
-
-The most important component of deploying a Prediction Node is the `Dockerfile`, which describes steps to package and run the code for that Node; the most typical case of using Dockerfiles is demonstrated in the Numerai Examples (explained below). Since Dockerfiles are very flexible, each Dockerfile can reference the same code base, it’s own code base, or multiple code bases determined by an input; as long as it copies the correct files and runs the correct command, you can structure it however you'd like. You can use the documentation from the example Dockerfile to help you get started. If you want to know how to customize this file, learn about [Docker](https://docs.docker.com/get-started/overview/) and check out their [Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
 
 
 ## The Layouts of Numerai Examples
