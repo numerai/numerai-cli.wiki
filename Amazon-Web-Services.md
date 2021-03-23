@@ -41,8 +41,8 @@ After you have an AWS account w/ Billing and create an administrative IAM user
     ```
     2. Click "Next" at the bottom until you reach "Review Policy"
     3. Name your policy (e.g. "compute-setup-policy") and remember this name, then hit "Create Policy"
-    NOTES:
-        - For experienced cloud users, it may seem unsafe to have `:*` next to resources, but there are a lot of edge cases and future functionality that Numerai CLI could run into. Believe it or not, this policy is already ALOT safer that using the stock Admin policy. You can experiment with least permissions for your own setup, but it most likely will break future versions of the CLI.
+NOTES:
+- For experienced cloud users, it may seem unsafe to have `:*` next to resources, but there are a lot of edge cases and future functionality that Numerai CLI could run into. Believe it or not, this policy is already ALOT safer that using the stock Admin policy. You can experiment with least permissions for your own setup, but it most likely will break future versions of the CLI.
  
 3.  Create a [new IAM user](https://console.aws.amazon.com/iam/home?region=us-east-1#/users$new):
     1.  Give the user a name (like "numerai-compute") and select "Programmatic access"
