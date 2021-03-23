@@ -1,5 +1,4 @@
-A Prediction Node represents a cloud-based model that is encapsulated such that Numerai can trigger it for predictions; it is designed to be scalable, resource efficient, and easy to configure and debug. This section details what each file does in the Numerai Examples and the important components of a Prediction Node. For detailed architecture breakdowns of our supported Cloud providers go to their individual Wiki pages:
-- [Amazon Web Services](https://github.com/numerai/numerai-cli/wiki/Amazon-Web-Services#architecture)
+A Prediction Node represents a cloud-based model that is encapsulated such that Numerai can trigger it for predictions; it is designed to be scalable, resource efficient, and easy to configure and debug. This section details what each file does in the Numerai Examples and the important components of a Prediction Node. 
 
 
 ## Numerai Examples
@@ -44,21 +43,27 @@ numerai-rlang
 
 
 
-## Prediction Node Overview
+## Prediction Nodes
 Prediction Nodes use a few important components like a `Dockerfile`, a `Trigger`, a `Container`, and a `Compute Cluster`, all of which can be created when [following the quickstart in the main README](https://github.com/numerai/numerai-cli#quickstart).
+
 
 ### The Dockerfile
 The most important component of deploying a Prediction Node is the `Dockerfile`, which is a program for building `Docker images`. An `image` is a package of your code with all of its dependencies; this image is instantiated as a `Container` in the cloud and can run a command when it starts up. The most typical case of a Dockerfile is demonstrated in the [Numerai Examples](#the-layouts-of-numerai-examples), if you're not sure how to use a Dockerfile, first copy an example with `numerai copy-example`, then read the documentation in the example Dockerfile to find out how to customize which files are included and ran by default.
 
 Dockerfiles are very flexible, each Dockerfile can reference the same code base, it’s own code base, or multiple code bases depending on how you write it; as long as it copies the correct files and runs the correct command, you can structure it however you'd like. If you want to learn more about how to customize this file [checkout the Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
 
-### Cloud Components
-- `Trigger`: A small function that schedules a "task" to run the container for your Prediction Node on your `Compute Cluster`.
-- `Container`: An instance of the Docker image that was created by the `Dockerfile`. The "task" that was scheduled by the `Trigger` handles pulling the image and running it as a "container" on your `Compute Cluster`.
-- `Compute Cluster`: A handler that accepts scheduled "tasks" and spins up and down computers to run "containers".
 
-The CLI has two primary commands that use [Terraform](https://www.terraform.io/) to initialize and provision cloud resources to create these components:
-- `numerai setup`: configures Numerai and Cloud Provider keys, copies necessary Terraform code to your computer, and initializes the state of your cloud resources.
-- `numerai node create`: this will query your Numerai models and store a Prediction Node configuration locally for it, then provision cloud resources with the cloud provider you specify, and finally register the webhook used to trigger your model. It also comes with the `--example` (or just `-e`) option that will copy one of the provided Numerai Examples, which is equipped with everything you need to start a Prediction Node.
+### Cloud Components
+The CLI uses [Terraform](https://www.terraform.io/) to provision cloud resources. These cloud resources generally provide the following components on all cloud providers:
+
+- `Trigger`: A small function that schedules a "task" on your `Compute Cluster`. This "task" handles pulling the image that was created by the `Dockerfile` and running it as a `Container` on your `Compute Cluster`.
+
+- `Container`: The thing that actually contains and runs your code on a computer provisioned by the `Compute Cluster`. The `--size` (or `-s`) flag on the `numerai node config` sets the CPU and Memory limits for a `Container`.
+
+- `Compute Cluster`: A handler that accepts scheduled "tasks" and spins up and down computers to run `Containers`.
+
+
+For detailed architecture breakdowns of our supported Cloud providers go to their individual Wiki pages:
+- [Amazon Web Services](https://github.com/numerai/numerai-cli/wiki/Amazon-Web-Services#architecture)
 
 
