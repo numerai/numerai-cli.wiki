@@ -62,7 +62,3 @@ After you have an AWS account w/ Billing and create an administrative IAM user
 
 - **[ECS (Elastic Container Service)](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)**:
   This is where your containers will actually run and where you'll want to look if your containers don't seem to be scheduled/running.
-
-
-Special Thanks:
-- [hellno](https://github.com/hellno) for finding the least permissions IAM Policy 
