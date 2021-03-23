@@ -29,6 +29,7 @@ numerai-python3
 ```
 numerai-rlang
 ├── Dockerfile
+├── .dockerignore
 ├── install_packages.R
 └── main.R
 ```
