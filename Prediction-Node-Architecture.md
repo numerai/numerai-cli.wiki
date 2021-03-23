@@ -29,7 +29,7 @@ numerai-python3
 ```
 
 - `Dockerfile`: Used during `numerai node deploy` to build the docker image. It installs Python requirements, 
-  copies all the files over, and runs predict.py by default 
+  copies all files in the direectory, and runs predict.py by default 
 
 - `train.py`: This is an extra entry point specifically for training, it's used when running `numerai node test --local --command "python train.py"`
 
@@ -48,7 +48,7 @@ numerai-rlang
 ```
 
 - `Dockerfile`: Used during `numerai node deploy` to build the docker image. It installs Rlang requirements, 
-  copies all the files over, and runs main.R by default 
+  copies all files in the direectory, and runs main.R by default 
 
 - `install_packages.R`: Installs dependencies necessary for running the example.
   
