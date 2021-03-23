@@ -50,7 +50,7 @@ After you have an AWS account w/ Billing and create an administrative IAM user
     5.  Record the "Access key ID" and "Secret access key" from the final step.
 
 NOTES:
-- For experienced cloud users, it may seem unsafe to have `:*` next to resources, but there are a lot of edge cases and future functionality that Numerai CLI could run into. Believe it or not, this policy is already ALOT safer that using the stock Admin policy. You can experiment with least permissions for your own setup, but it most likely will break future versions of the CLI.
+- For experienced cloud users, it may seem unsafe to have `:*` next to resources, but there are a lot permissions that Numerai CLI needs to run properly now and in the future. Believe it or not, this policy is already ALOT safer that using the stock Admin policy. You can experiment with least permissions for your own setup, but it most likely will break with future versions of the CLI.
  
 
 ## Architecture
