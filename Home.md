@@ -8,9 +8,10 @@
     - Instructions for setting up Python and Docker if the environment setup scripts fail.
     - Solutions to common errors.
 
-- [Prediction Node Architecture](https://github.com/numerai/numerai-cli/wiki/Prediction-Node-Architecture)
-    - Provides an architecture diagram depicting the interaction between Numerai and your Compute cluster.
+- [Prediction Nodes](https://github.com/numerai/numerai-cli/wiki/Prediction-Nodes)
+    - Describes the layout of Numerai Examples and why they are important.
     - Explains the important components involved in setting up Predictions Nodes to create your Compute Cluster.
+    - Provides an architecture diagram depicting the interaction between Numerai and your Compute cluster.
 
 
  
