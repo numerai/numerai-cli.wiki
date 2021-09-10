@@ -33,7 +33,7 @@ After you have an AWS account w/ Billing and create an administrative IAM user
                     "ecr:*",
                     "ec2:*",
                     "iam:*",
-                    "events:PutRule"
+                    "events:*"
                 ],
                 "Resource": "*"
             }
