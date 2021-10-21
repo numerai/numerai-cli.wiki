@@ -51,7 +51,21 @@ Prediction Nodes use a few important components like a `Dockerfile`, a `Trigger`
 ### The Dockerfile
 This is the most important component of deploying a Prediction Node. It is a program (much like a bash script), that packages up your code as an `image`; this image contains everything your code needs to run in the cloud. The most typical case of a Dockerfile is demonstrated in the [Numerai Examples](#the-layouts-of-numerai-examples), if you're not sure how to use a Dockerfile, first copy an example with `numerai copy-example`, then read the documentation in the Dockerfile to learn the basics.
 
-These files are very flexible, the default Dockerfile will just copy everything in whatever directory it is in, but this can be customized if you'd like to share code between models. For example, if you have some python package called `common` in a sibling directory, you can install that package by adding the line `RUN pip install ../common/` to the Dockerfile. This installs the package inside the image and is accessible to whatever code runs inside.
+These files are very flexible, the default Dockerfile will just copy everything in whatever directory it is in, but this can be customized if you'd like to share code between models. For example, if you have a python project setup like so:
+```
+numerai_models
+├── common
+├──── __init__.py
+├──── data.py
+├──── setup.py
+├── model_1
+├──── Dockerfile
+├──── .dockerignore
+├──── predict.py
+├──── requirements.txt
+└──── train.py
+```
+Where `common` is an installable python package you want to use in multiple models, you can add this line to model_1/Dockerfile: `RUN pip install ../common/`. Finally, run `numerai node deploy` from the `numerai_models` directory to install the package in the image, making it available to your model code.
 
 If you want to learn more about how to customize this file [checkout the Dockerfile reference] (https://docs.docker.com/engine/reference/builder/).
 
