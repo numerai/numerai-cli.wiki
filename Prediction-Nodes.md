@@ -49,9 +49,11 @@ Prediction Nodes use a few important components like a `Dockerfile`, a `Trigger`
 
 
 ### The Dockerfile
-The most important component of deploying a Prediction Node is the `Dockerfile`, which is a program for building `Docker images`. An `image` is a package of your code with all of its dependencies; this image is instantiated as a `Container` in the cloud and can run a command when it starts up. The most typical case of a Dockerfile is demonstrated in the [Numerai Examples](#the-layouts-of-numerai-examples), if you're not sure how to use a Dockerfile, first copy an example with `numerai copy-example`, then read the documentation in the example Dockerfile to find out how to customize which files are included and ran by default.
+This is the most important component of deploying a Prediction Node. It is a program (much like a bash script), that packages up your code as an `image`; this image contains everything your code needs to run in the cloud. The most typical case of a Dockerfile is demonstrated in the [Numerai Examples](#the-layouts-of-numerai-examples), if you're not sure how to use a Dockerfile, first copy an example with `numerai copy-example`, then read the documentation in the Dockerfile to learn the basics.
 
-Dockerfiles are very flexible, each Dockerfile can reference the same code base, it’s own code base, or multiple code bases depending on how you write it; as long as it copies the correct files and runs the correct command, you can structure it however you'd like. If you want to learn more about how to customize this file [checkout the Dockerfile reference](https://docs.docker.com/engine/reference/builder/).
+These files are very flexible, the default Dockerfile will just copy everything in whatever directory it is in, but this can be customized if you'd like to share code between models. For example, if you have some python package called `common` in a sibling directory, you can install that package by adding the line `RUN pip install ../common/` to the Dockerfile. This installs the package inside the image and is accessible to whatever code runs inside.
+
+If you want to learn more about how to customize this file [checkout the Dockerfile reference] (https://docs.docker.com/engine/reference/builder/).
 
 
 ### Cloud Components
