@@ -55,14 +55,22 @@ NOTES:
  
 
 ## Architecture
+We use 4 primary resources in AWS to run your compute Node. The links will take you to the AWS console where you can monitor any of these resources for a given node; just visit the link and select the resource with the same name as the node you want to monitor (further directions are given for each resource below).
+
+- **[API Gateway](https://console.aws.amazon.com/apigateway/main/apis)**:
+  Hosts the webhook (HTTP endpoint) that Numerai calls to trigger your nodes.
+  After clicking the link and selecting the resource, use the left sidebar to access metrics and logging.
 
 - **[Lambda](https://console.aws.amazon.com/lambda/home#/functions)**:
   Schedules your compute job when you call your Webhook URL.
+  After clicking the link and selecting the resource, use the "Monitor" tab below the "Function Overview" section.
   
-
 - **[ECR (Elastic Container Repository)](https://console.aws.amazon.com/ecr/repositories)**:
-  Used for storing docker images. This is where `numerai docker deploy` will push your image to.
+  Used for storing docker images. This is the location to which `numerai docker deploy` will push your image.
+  There is not much monitoring here, but you can view your images and when they were uploaded.
   
-
-- **[ECS (Elastic Container Service)](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)**:
+- **[ECS (Elastic Container Service)](https://console.aws.amazon.com/ecs/home#/clusters)**:
   This is where your containers will actually run and where you'll want to look if your containers don't seem to be scheduled/running.
+  After clicking the link, you'll be able to scroll and monitor the top-level metrics of each cluster.
+  After selecting a specific cluster, you can use the various tabs to view different components of the cluster (tasks are the runnable jobs
+  that the Lambda schedules, instances are the computers the tasks run on, and metrics will show cluster-wide information)
