@@ -74,3 +74,6 @@ We use 4 primary resources in AWS to run your compute Node. The links will take 
   After clicking the link, you'll be able to scroll and monitor the top-level metrics of each cluster.
   After selecting a specific cluster, you can use the various tabs to view different components of the cluster (tasks are the runnable jobs
   that the Lambda schedules, instances are the computers the tasks run on, and metrics will show cluster-wide information)
+
+## Troubleshooting
+Please see https://github.com/numerai/numerai-cli/wiki/Troubleshooting for all common Troubleshooting scenarios.
