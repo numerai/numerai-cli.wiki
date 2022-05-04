@@ -123,6 +123,25 @@ Solutions
       but you only pay for the time it's running, rounded to the nearest minute.
 
 
+## CPU / Memory configuration is above your limit
+Error:
+```
+ERROR numerapi.base_api: Error received from your webhook server: {"tasks":[],"failures":[{"reason":"The requested CPU configuration is above your limit"}]}
+```
+
+Solution:
+1. Go to the [Quota Dashboard for EC2](console.aws.amazon.com/servicequotas/home/services/ec2/quotas)
+2. Search for "On-Demand", this will list all instance types and their limits for your account.
+3. Click the bubble next to "Running On-Demand Standard (A, C, D, H, I, M, R, T, Z) instances"
+4. click "Request quota increase" in the top right
+5. Input a higher value than the currently applied quota and finish the request
+
+**NOTES**
+- If after AWS increases your quota, you still get this error, try again 1-2 more times
+- You may have to complete a quota request for other types of instances too depending on how resource intensive your setup is
+
+
+
 ## Billing Alerts
 There's no automated way to setup billing alerts, so you'll need to 
 [configure one manually](https://www.cloudberrylab.com/resources/blog/how-to-configure-billing-alerts-for-your-aws-account/).
@@ -132,3 +151,4 @@ but increasing the RAM/CPU will increase your costs.
 
 Special Thanks:
 - tit_BTCQASH ([numerai profile](https://numer.ai/tit_btcqash) and [twitter profile](https://twitter.com/tit_BTCQASH)) for debugging the environment setup process on Windows 8
+- ml_is_lyf ([numerai profile](https://numer.ai/ml_is_lyf) for their excellent troubleshooting forum post https://forum.numer.ai/t/some-troubleshooting-for-setting-up-numerai-compute/3623
