@@ -111,16 +111,14 @@ Solutions
 
 
 ## Cloud Out-Of-Memory Issues
-- In `.numerai/variables.tf`, check values for `fargate_cpu` and `fargate_memory` for the current defaults.
-- Set them as arguments to the `setup` command: 
-  ```
-  numerai setup -c [CPUs * 1024] -m [GBs * 1024]
-  ```
+If you want to use larger instances to generate your predictions first run `numerai list-constants`
+to list the vCPU/mem presets available, then you can configure a node to use one of the presets via:
+```
+numerai node config -s mem-lg
+```
 
-- **NOTES**
-    - 30720 (30 GB) and is the maximum that Amazon can support. 
-    - This will [raise your costs](http://fargate-pricing-calculator.site.s3-website-us-east-1.amazonaws.com/),
-      but you only pay for the time it's running, rounded to the nearest minute.
+You can also customize these values in nodes.json (see https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#task_size
+for valid combinations) and then run `numerai node config`.
 
 
 ## CPU / Memory configuration is above your limit
